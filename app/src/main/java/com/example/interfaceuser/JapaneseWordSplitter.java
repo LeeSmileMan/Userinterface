@@ -18,6 +18,7 @@ public final class JapaneseWordSplitter {
     public static final class Word {
         public final String baseForm;
         public final String partOfSpeech;
+        public String meaning = ""; // 사전 조회 또는 직접 입력한 뜻
 
 
         public Word(
@@ -54,7 +55,6 @@ public final class JapaneseWordSplitter {
 
             String baseForm = token.getBaseForm();
 
-            // 미등록어는 기본형이 없을 수 있으므로 원문을 사용합니다.
             if (isMissing(baseForm)) {
                 baseForm = surface;
             }

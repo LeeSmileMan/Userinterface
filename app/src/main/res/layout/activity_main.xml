@@ -5,6 +5,18 @@
     android:orientation="vertical"
     android:padding="20dp">
 
+    <TextView
+        android:id="@+id/selectedWordbookText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="선택된 단어장 없음 · 저장 시 새 단어장 생성" />
+
+    <Button
+        android:id="@+id/selectWordbookButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="단어장 선택 / 선택 해제" />
+
     <EditText
         android:id="@+id/inputText"
         android:layout_width="match_parent"
@@ -33,5 +45,11 @@
             android:textSize="18sp" />
 
     </ScrollView>
+
+    <Button
+        android:id="@+id/dictionaryInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="사전 출처" />
 
 </LinearLayout>
