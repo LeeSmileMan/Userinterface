@@ -1,0 +1,25 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true" android:background="#FFFFFF">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:padding="12dp">
+        <Button android:id="@+id/quizBack" style="@style/PlainButton" android:layout_width="48dp" android:layout_height="48dp" android:text="‹" android:textSize="28sp" android:contentDescription="퀴즈 나가기" />
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="뜻 맞추기" android:gravity="center" android:textColor="#172017" android:textStyle="bold" android:textSize="18sp" />
+        <TextView android:id="@+id/quizProgress" android:layout_width="64dp" android:layout_height="wrap_content" android:gravity="end" android:textColor="#4F574B" android:textSize="14sp" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/quizProgressBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginHorizontal="24dp" android:progressTint="#60734F" android:progressBackgroundTint="#E8EBE5" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+            <TextView android:id="@+id/quizBookName" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#4F574B" android:textSize="13sp" android:layout_marginBottom="16dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="180dp" android:orientation="vertical" android:gravity="center" android:padding="24dp" android:background="@drawable/card_soft">
+                <TextView android:id="@+id/quizWordLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="일본어" android:textColor="#4F574B" android:textSize="12sp" />
+                <TextView android:id="@+id/quizJapanese" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center" android:textSize="36sp" android:textStyle="bold" android:textColor="#111811" />
+            </LinearLayout>
+            <TextView android:id="@+id/quizPrompt" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="알맞은 뜻을 선택하세요" android:textColor="#4F574B" android:textSize="14sp" android:layout_marginTop="24dp" android:layout_marginBottom="12dp" />
+            <Button android:id="@+id/quizOption1" style="@style/AnswerButton" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <Button android:id="@+id/quizOption2" style="@style/AnswerButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+            <Button android:id="@+id/quizOption3" style="@style/AnswerButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+            <Button android:id="@+id/quizOption4" style="@style/AnswerButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+            <TextView android:id="@+id/quizFeedback" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:padding="16dp" android:background="@drawable/card_soft" android:textSize="16sp" android:textColor="#172017" android:accessibilityLiveRegion="polite" android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+    <Button android:id="@+id/quizNext" style="@style/PrimaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="24dp" android:layout_marginBottom="16dp" android:text="다음 문제" android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="16dp"
+    android:layout_marginBottom="12dp"
+    android:gravity="center_vertical">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvVocaTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="단어장 제목"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvVocaAuthor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="작성자 이름"
+            android:textColor="@color/gray_text"
+            android:textSize="12sp"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+    
+    <Button
+        android:id="@+id/btnCopyCode"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:backgroundTint="@color/black"
+        android:text="코드 복사"
+        android:textColor="@color/white"
+        android:textSize="12sp" />
+</LinearLayout>

@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp" android:background="#FFFFFF">
+    <TextView style="@style/ScreenTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="프로필" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="앱 정보" android:textColor="#4F574B" android:textSize="14sp" />
+    <Button android:id="@+id/dictionaryInfo" style="@style/PlainButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="start|center_vertical" android:text="사전 출처 및 라이선스  ›" />
+</LinearLayout>

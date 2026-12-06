@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "343715516159",
+    "project_id": "interfaceuser-f6620",
+    "storage_bucket": "interfaceuser-f6620.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:343715516159:android:630f22c5c24bed7aacc6ca",
+        "android_client_info": {
+          "package_name": "com.example.interfaceuser"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBqHA16448mrERop-ntk4zEbd_lCYAT5ec"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

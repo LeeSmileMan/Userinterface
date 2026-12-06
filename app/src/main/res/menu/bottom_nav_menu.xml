@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_community"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="커뮤니티" />
+    <item
+        android:id="@+id/nav_my_voca"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="단어장" />
+    <item
+        android:id="@+id/nav_quiz"
+        android:icon="@android:drawable/ic_menu_sort_alphabetically"
+        android:title="퀴즈" />
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="프로필" />
+</menu>

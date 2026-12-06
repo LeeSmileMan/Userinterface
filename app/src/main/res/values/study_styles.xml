@@ -1,0 +1,26 @@
+<resources>
+    <style name="ScreenTitle">
+        <item name="android:textColor">#172017</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="PlainButton">
+        <item name="android:textColor">#172017</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:background">@drawable/card_white</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:padding">12dp</item>
+    </style>
+    <style name="AnswerButton" parent="PlainButton">
+        <item name="android:textSize">17sp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:minHeight">60dp</item>
+        <item name="android:padding">16dp</item>
+    </style>
+    <style name="PrimaryButton" parent="PlainButton">
+        <item name="android:background">@drawable/button_olive</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+</resources>

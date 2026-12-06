@@ -15,7 +15,6 @@ public class VocabularyDbHelper extends SQLiteOpenHelper {
         super(context.getApplicationContext(), "vocabulary.db", null, 2);
     }
 
-    // DB에서 읽어 온 단어
     public static final class SavedWord {
         public final long id;
         public final String baseForm;
@@ -81,6 +80,7 @@ public class VocabularyDbHelper extends SQLiteOpenHelper {
     }
 
     @Override
+    // 기존 데이터 이전
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion < 2) {
             createWordbooksTable(db);
@@ -113,7 +113,6 @@ public class VocabularyDbHelper extends SQLiteOpenHelper {
         return books;
     }
 
-    // 선택 ID가 -1이면 새 단어장 생성과 단어 저장을 한 번에 처리
     public SaveResult saveWords(long selectedBookId, List<JapaneseWordSplitter.Word> words) {
         if (words == null || words.isEmpty()) {
             throw new IllegalArgumentException("저장할 단어가 없습니다.");
@@ -147,7 +146,6 @@ public class VocabularyDbHelper extends SQLiteOpenHelper {
         }
     }
 
-    // 중복 여부
     private int addWords(SQLiteDatabase db, long bookId, List<JapaneseWordSplitter.Word> words) {
         int addedCount = 0;
         for (JapaneseWordSplitter.Word word : words) {
@@ -185,7 +183,6 @@ public class VocabularyDbHelper extends SQLiteOpenHelper {
         return words;
     }
 
-    // 저장된 단어장 전체 조회
     public List<SavedWord> getAllWords() {
         List<SavedWord> words = new ArrayList<>();
         SQLiteDatabase db = getReadableDatabase();
@@ -226,5 +223,63 @@ public class VocabularyDbHelper extends SQLiteOpenHelper {
         } finally {
             db.endTransaction();
         }
+    }
+
+    public SaveResult saveNewBook(String title, List<JapaneseWordSplitter.Word> words) {
+        if (title == null || title.trim().isEmpty()) throw new IllegalArgumentException("이름 없음");
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            SaveResult result = saveWords(-1, words);
+            ContentValues values = new ContentValues();
+            values.put("name", title.trim());
+            db.update("wordbooks", values, "id = ?", new String[]{String.valueOf(result.wordbook.id)});
+            db.setTransactionSuccessful();
+            return new SaveResult(new Wordbook(result.wordbook.id, title.trim()), result.addedCount);
+        } finally { db.endTransaction(); }
+    }
+
+    // 단어장 합치기
+    public SaveResult mergeBooks(List<Long> ids, String title) {
+        java.util.LinkedHashSet<Long> selected = new java.util.LinkedHashSet<>(ids);
+        if (selected.size() < 2) throw new IllegalArgumentException("두 개 이상 선택");
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            java.util.LinkedHashMap<String, JapaneseWordSplitter.Word> unique = new java.util.LinkedHashMap<>();
+            for (long id : selected) {
+                try (Cursor cursor = db.rawQuery("SELECT id FROM wordbooks WHERE id = ?",
+                        new String[]{String.valueOf(id)})) {
+                    if (!cursor.moveToFirst()) throw new IllegalArgumentException("단어장 없음");
+                }
+                for (SavedWord saved : getWords(id)) {
+                    String key = saved.baseForm + "\u0000" + saved.partOfSpeech;
+                    JapaneseWordSplitter.Word word = unique.get(key);
+                    if (word == null) {
+                        word = new JapaneseWordSplitter.Word(saved.baseForm, saved.partOfSpeech);
+                        unique.put(key, word);
+                    }
+                    if (!saved.meaning.isEmpty()) {
+                        java.util.LinkedHashSet<String> meanings = new java.util.LinkedHashSet<>();
+                        if (!word.meaning.isEmpty()) java.util.Collections.addAll(meanings, word.meaning.split("\\n"));
+                        java.util.Collections.addAll(meanings, saved.meaning.split("\\n"));
+                        word.meaning = android.text.TextUtils.join("\n", meanings);
+                    }
+                }
+            }
+            SaveResult result = saveNewBook(title, new ArrayList<>(unique.values()));
+            if (result.addedCount != unique.size() || getWords(result.wordbook.id).size() != unique.size()) {
+                throw new IllegalStateException("합친 단어장 저장 실패");
+            }
+            for (long id : selected) {
+                String[] args = {String.valueOf(id)};
+                db.delete("words", "wordbook_id = ?", args);
+                if (db.delete("wordbooks", "id = ?", args) != 1) {
+                    throw new IllegalStateException("원본 단어장 삭제 실패");
+                }
+            }
+            db.setTransactionSuccessful();
+            return result;
+        } finally { db.endTransaction(); }
     }
 }

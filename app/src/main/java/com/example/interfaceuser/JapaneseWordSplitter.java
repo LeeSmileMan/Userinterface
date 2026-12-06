@@ -30,10 +30,7 @@ public final class JapaneseWordSplitter {
         }
     }
 
-    /**
-     * 조사·조동사를 포함해 분리
-     * 공백과 문장부호는 제외
-     */
+    
     public synchronized List<Word> split(String text) {
         List<Word> result = new ArrayList<>();
 
@@ -70,10 +67,8 @@ public final class JapaneseWordSplitter {
         return result;
     }
 
-    /**
-     * 단어장에 넣을 후보 추출
-     * 중복 항목은 합치기
-     */
+    
+    // 단어 추출
     public List<Word> extractVocabulary(String text) {
         Map<String, Word> unique = new LinkedHashMap<>();
 

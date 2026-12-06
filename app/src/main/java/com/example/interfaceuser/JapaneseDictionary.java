@@ -9,7 +9,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-// 개인 단어장과 별도로 사용하는 읽기 전용 사전
 public class JapaneseDictionary {
     private final Context context;
     private SQLiteDatabase database;
@@ -45,12 +44,12 @@ public class JapaneseDictionary {
                 file.getAbsolutePath(), null, SQLiteDatabase.OPEN_READONLY);
     }
 
+    // 사전 조회
     public synchronized String findMeaning(String baseForm, String partOfSpeech) {
         open();
 
         StringBuilder meanings = new StringBuilder();
 
-        // 품사와 관계없이 기본형으로 검색
         try (Cursor cursor = database.rawQuery(
                 "SELECT DISTINCT meaning FROM dictionary WHERE word = ? ORDER BY meaning",
                 new String[]{baseForm})) {

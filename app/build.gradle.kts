@@ -1,6 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
 }
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
 
 android {
     namespace = "com.example.interfaceuser"
@@ -43,6 +46,7 @@ dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
+    implementation("com.google.firebase:firebase-firestore:27.2.0")
     implementation(libs.material)
     implementation("com.atilika.kuromoji:kuromoji-ipadic:0.9.0")
     testImplementation(libs.junit)
